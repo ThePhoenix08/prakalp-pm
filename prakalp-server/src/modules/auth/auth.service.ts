@@ -44,7 +44,7 @@ export class AuthService {
       id: user.id,
       role: user.role
     }
-    return jwt.sign(payload, CONSTANTS.JWT_SECRET, { expiresIn: "1h" });
+    return jwt.sign(payload, CONSTANTS.JWT_SECRET, { expiresIn: CONSTANTS.TOKEN_EXPIRY });
   }
 
   sanitizeUser(user: User) {

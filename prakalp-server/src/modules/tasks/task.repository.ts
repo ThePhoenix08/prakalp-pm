@@ -14,7 +14,7 @@ export class TasksRepository {
       where: { id },
       include: {
         assignedTo: { select: { id: true } },
-        project: { include: { members: { select: { id: true } } } },
+        project: { include: { members: { select: { userId: true } } } },
       }
     });
   }

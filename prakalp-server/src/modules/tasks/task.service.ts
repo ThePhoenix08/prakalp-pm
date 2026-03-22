@@ -84,7 +84,7 @@ export class TaskService {
       const isAllowed =
         task.assignedToId === user.id ||
         task.project.createdById === user.id ||
-        task.project.members.some(m => m.id === user.id);
+        task.project.members.some(m => m.userId === user.id);
 
       if (!isAllowed) {
         throw new AppError("Forbidden", 403, "NOT_ENOUGH_ACCESS");

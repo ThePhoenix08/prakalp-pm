@@ -11,6 +11,7 @@ dist
 .expo
 web-build
 *.tgz # for packed versions of your app
+notes
 
 # Environment variables and sensitive data
 .env

@@ -16,11 +16,12 @@ import activityRoutes from "./modules/activity/activity.routes.ts";
 import { AppError } from "./utils/errors/AppError.ts";
 import { healthController, rootController } from "./app/root.routes.ts";
 import { swaggerSpec } from "./config/swagger.ts";
+import { corsPolicy } from "./config/cors.ts";
 
 const app = express();
 
 app.use(helmet());
-app.use(cors())
+app.use(cors(corsPolicy))
 app.use(rateLimiter);
 app.use(express.urlencoded({ extended: true }))
 app.use(express.json())

@@ -6,6 +6,7 @@ type EnvSchema = {
   NODE_ENV: "development" | "production" | "test"
   DATABASE_URL: string
   JWT_SECRET: string
+  TOKEN_EXPIRY: string
 }
 
 function getEnv(name: string): string {
@@ -29,6 +30,8 @@ export function loadEnv(): EnvSchema {
     DATABASE_URL: getEnv("DATABASE_URL"),
 
     JWT_SECRET: getEnv("JWT_SECRET"),
+
+    TOKEN_EXPIRY: "1d",
   }
 
   return env
